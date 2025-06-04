@@ -1,0 +1,131 @@
+Pedidos
+POST /v1/pedidos
+Permite dar de alta nuevos pedidos.
+
+Ejemplo de Request (artículo)
+JSON
+{
+  "empresa": 2,
+  "centro_distribucion": 1,
+  "tipo_operacion": "OPR",
+  "numero_pedido": 56800297,
+  "destino": "DES001",
+  "nombre_base": "Base General Nro 334345",
+  "referencia_pedido": "AA3443AAR5454CL",
+  "viaje_despacho_erp": "VIAJE001",
+  "Items": [
+    {
+      "articulo": "1050",
+      "fecha_vencimiento": "2025-05-28T16:47:37.182Z",
+      "cantidad": 8
+    }
+  ]
+}
+Ejemplo de Response (200 OK)
+JSON
+{
+  "empresa": 2,
+  "centro_distribucion": 1,
+  "numero_pedido": 299603,
+  "numero_comprobante": 56800297,
+  "referencia_pedido": "AA3443AAR5454CL",
+  "procesado": "OK",
+  "errores": ""
+}
+Códigos de respuesta
+200 OK: Pedido procesado.
+400 Bad Request: Error en los parámetros de entrada.
+500 Internal Server Error: Error inesperado.
+Detalle de Pedidos
+GET /v1/detalle-pedidos
+Consulta detalles de pedidos preparados.
+
+Parámetros de consulta:
+
+cd (int, obligatorio): Centro de distribución
+empresa (int, obligatorio): Código de empresa
+numerosPedido (string, opcional): Lista de pedidos separados por coma
+Ejemplo de Request:
+GET /v1/detalle-pedidos?cd=3&empresa=1&numeroPedido=1010
+
+Ejemplo de Response (200 OK):
+
+JSON
+[
+  {
+    "empresa": 1,
+    "centro_distribucion": 3,
+    "numero_pedido": 1010,
+    "fecha_remision": "2022-08-25T09:18:00",
+    "articulo": "151178",
+    "lote": "VER/BUE/12389.1",
+    "fecha_vencimiento": "2028-09-08T00:00:00",
+    "cantidad": 9,
+    "producto_generico": "Aspirina",
+    "unidad_minima_distribucion": 2,
+    "resultado": "OK",
+    "mensaje": ""
+  }
+]
+Códigos de respuesta
+200 OK: Detalle recuperado.
+400 Bad Request: Error en los parámetros.
+404 Not Found: Pedido no encontrado.
+500 Internal Server Error: Error inesperado.
+Recepciones Recibidas
+GET /v1/recepciones-recibidas
+Consulta las recepciones registradas en el sistema.
+
+Parámetros de consulta:
+
+empresa (int, obligatorio)
+cd (int, obligatorio)
+Ejemplo de Request:
+GET /v1/recepciones-recibidas?empresa=1&cd=3
+
+Ejemplo de Response (200 OK):
+
+JSON
+[
+  {
+    "empresa": 1,
+    "centro_distribucion": 2,
+    "letra_comprobante": "R",
+    "centro_emisor_comprobante": "1030",
+    "numero_comprobante": 107691,
+    "fecha_grabacion": "2022-03-28T00:00:00",
+    "codigo_proveedor": "SCARPATI HNOS. SRL",
+    "articulo": "3",
+    "cantidad": 5,
+    "observacion": "Sin Observación",
+    "lote": "VER/BUE/12389.1",
+    "fecha_vencimiento": "2022-03-28T00:00:00",
+    "contenedor": "2021000046089"
+  }
+]
+Códigos de respuesta
+200 OK: Recepciones encontradas.
+400 Bad Request: Error en los parámetros.
+404 Not Found: No se encontraron recepciones.
+500 Internal Server Error: Error inesperado.
+Notificación de Estados
+(Este apartado debe completarse una vez que MinSalud defina si recibirá notificaciones y se acuerde el formato con el equipo de T&T.)
+
+Ejemplos de Uso
+Incluye ejemplos de consumo usando curl, Postman, o SDKs en diferentes lenguajes.
+
+Manejo de Errores
+Describe el formato de los errores, códigos HTTP y ejemplos de respuestas de error.
+
+Ejemplo de Error:
+
+JSON
+{
+  "empresa": 2,
+  "centro_distribucion": 1,
+  "numero_pedido": 299603,
+  "numero_comprobante": 56800297,
+  "referencia_pedido": "AA3443AAR5454CL",
+  "procesado": "Error",
+  "errores": "Cantidad no puede ser menor a 0 para Articulo: 11300. | Destino no existe."
+}
